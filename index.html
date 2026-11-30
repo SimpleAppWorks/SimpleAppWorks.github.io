@@ -78,6 +78,13 @@
     .site-nav .links a { padding: 12px 14px; font-size: 15px; font-weight: 500; color: var(--navy); border-radius: 22px; }
     .site-nav .links a.btn-contact { margin-left: 6px; padding: 12px 20px; border-radius: 24px; background: var(--navy); color: var(--white); font-weight: 600; }
     .site-nav .links a.btn-contact:hover { background: var(--navy-dark); color: var(--white); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > summary { list-style: none; cursor: pointer; padding: 12px 14px; font-size: 15px; font-weight: 500; color: var(--navy); border-radius: 22px; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-dropdown > summary::-webkit-details-marker { display: none; }
+    .nav-dropdown > summary:hover { background: var(--lavender); }
+    .nav-dropdown .nav-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--white); border-radius: 18px; padding: 8px; box-shadow: 0 16px 40px -12px rgba(47,52,112,0.25); display: flex; flex-direction: column; z-index: 20; }
+    .nav-dropdown .nav-menu a { padding: 12px 14px; font-size: 15px; font-weight: 500; color: var(--navy); border-radius: 12px; white-space: nowrap; }
+    .nav-dropdown .nav-menu a:hover { background: var(--lavender); }
 
     /* Hero */
     .hero { position: relative; overflow: hidden; }
@@ -194,7 +201,13 @@
       </a>
       <span class="links">
         <a href="#apps">Apps</a>
-        <a href="thin-launcher.html">Thin Launcher</a>
+        <details class="nav-dropdown">
+          <summary>Our products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <div class="nav-menu">
+            <a href="thin-launcher.html">Thin Launcher</a>
+            <a href="https://play.google.com/store/apps/details?id=com.vathirajan.myself">myself</a>
+          </div>
+        </details>
         <a href="blog/index.html">Blog</a>
         <a class="btn-contact" href="mailto:simpleappworksltd@gmail.com">Contact us</a>
       </span>
