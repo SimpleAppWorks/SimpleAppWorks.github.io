@@ -1,10 +1,10 @@
 name: Publish scheduled articles
 
-# Every day at 9:00 AM India time (03:30 UTC), publish the blog articles
-# whose date in .github/scheduled-articles.json has arrived.
+# Every 6 hours, a few minutes after 2:00, 8:00, 14:00 and 20:00 India time,
+# publish the blog articles whose time in .github/scheduled-articles.json has arrived.
 on:
   schedule:
-    - cron: "30 3 * * *"
+    - cron: "35 2,8,14,20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A blog sitemap.xml
-          git commit -m "Publish scheduled articles for $(TZ=Asia/Kolkata date +%F)"
+          git commit -m "Publish scheduled articles, $(TZ=Asia/Kolkata date "+%F %H:%M") IST"
           git push
       - name: Rebuild the site
         # Pushes made by this workflow don't start a Pages build on their own.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish scheduled blog articles whose date (India time) has arrived.
+"""Publish scheduled blog articles whose time (India time) has arrived.
 
 Reads .github/scheduled-articles.json. Article files and their index, hub and
 sitemap entries are taken from the source branch. Safe to run more than once:
@@ -11,19 +11,21 @@ import datetime, json, os, re, subprocess, sys
 SITE = "https://simpleappworks.github.io/"
 cfg = json.load(open(".github/scheduled-articles.json"))
 SRC = "origin/" + cfg["source_branch"]
-today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).replace(tzinfo=None)
 if len(sys.argv) > 1:
-    today = datetime.date.fromisoformat(sys.argv[1])
+    now = datetime.datetime.fromisoformat(sys.argv[1])
+today = now.date()
 
 def src(path):
     return subprocess.run(["git", "show", f"{SRC}:{path}"], check=True,
                           capture_output=True, text=True).stdout
 
 released, pending, when = [], [], {}
-for day, slugs in sorted(cfg["days"].items()):
+for slot, slugs in sorted(cfg["days"].items()):
+    at = datetime.datetime.fromisoformat(slot)  # India time; a date alone means midnight
     for s in slugs:
-        when[s] = datetime.date.fromisoformat(day)
-        (released if when[s] <= today else pending).append(s)
+        when[s] = at.date()
+        (released if at <= now else pending).append(s)
 pending_names = {s.split("/")[1] for s in pending}
 
 def long_date(d): return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
@@ -130,6 +132,6 @@ for s in new_today:
     live = live.replace("</urlset>", entry + "</urlset>")
 write(path, live)
 
-print(f"{today}: {len(released)} released, {len(pending)} still scheduled, new today: {new_today}")
+print(f"{now:%Y-%m-%d %H:%M} IST: {len(released)} released, {len(pending)} still scheduled, new today: {new_today}")
 if "GITHUB_OUTPUT" in os.environ:
     open(os.environ["GITHUB_OUTPUT"], "a").write(f"changed={'true' if changed else 'false'}\n")
