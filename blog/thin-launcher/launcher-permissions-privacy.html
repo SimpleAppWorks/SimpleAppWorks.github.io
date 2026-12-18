@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launcher Permissions: What Thin Launcher Uses and Why</title>
+  <meta name="description" content="Which permissions does a minimalist launcher really need? A plain list of every permission Thin Launcher uses, why, and how to check any launcher's permissions.">
+  <meta name="keywords" content="launcher permissions, android launcher permissions, privacy launcher android, launcher without permissions, minimalist launcher privacy, safe launcher android">
+  <link rel="canonical" href="https://simpleappworks.github.io/blog/thin-launcher/launcher-permissions-privacy.html">
+
+  <meta property="og:title" content="Launcher Permissions: What Thin Launcher Uses and Why">
+  <meta property="og:description" content="Which permissions does a minimalist launcher really need? A plain list of every permission Thin Launcher uses, why, and how to check any launcher's permissions.">
+  <meta property="og:url" content="https://simpleappworks.github.io/blog/thin-launcher/launcher-permissions-privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SimpleAppWorks">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../blog.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Launcher Permissions: What Thin Launcher Asks For, and What It Doesn't",
+      "description": "Which permissions does a minimalist launcher really need? A plain list of every permission Thin Launcher uses, why, and how to check any launcher's permissions.",
+      "image": "https://simpleappworks.github.io/assets/app-icons/thin-launcher-icon.png",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "Simple App Works",
+        "url": "https://simpleappworks.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Simple App Works"
+      },
+      "mainEntityOfPage": "https://simpleappworks.github.io/blog/thin-launcher/launcher-permissions-privacy.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Thin Launcher ask for any permissions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No permission pop-ups. Thin Launcher never asks you to allow location, contacts, camera, microphone, phone, SMS, files or notifications. It only uses a few install-time permissions that Android grants without a prompt, such as seeing your installed apps, internet access for ads and purchases, and vibration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a launcher need to see my installed apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A launcher's job is to show and open your apps, so it has to know which apps are installed. Thin Launcher reads the app names on your phone to build your home screen and search, and does not send that list anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the Play Store data safety section mention location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Thin Launcher has no location permission. The free version shows ads through Google's ad SDK, and Google says that SDK collects your device's IP address, which may be used to estimate your general location, along with ad interactions and the advertising ID. Removing ads stops ads from showing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a launcher's permissions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On your phone, open Settings, then Apps, choose the launcher and tap Permissions. On Google Play, open the app's page and read About this app and the Data safety section before you install."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://simpleappworks.github.io/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Thin Launcher",
+          "item": "https://simpleappworks.github.io/blog/thin-launcher/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Launcher Permissions: What Thin Launcher Uses and Why",
+          "item": "https://simpleappworks.github.io/blog/thin-launcher/launcher-permissions-privacy.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta property="og:image" content="https://simpleappworks.github.io/assets/screenshots/minimal-home-screen-light.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simpleappworks.github.io/assets/screenshots/minimal-home-screen-light.png">
+</head>
+<body>
+  <header>
+    <nav class="site-nav">
+      <a class="brand" href="../../index.html">
+        <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#2F3470"></rect><rect x="9" y="10" width="16" height="3.4" rx="1.7" fill="#FBEFC0"></rect><rect x="9" y="15.3" width="11" height="3.4" rx="1.7" fill="#F8D9D6"></rect><rect x="9" y="20.6" width="6" height="3.4" rx="1.7" fill="#CFE6F2"></rect></svg>
+        Simple App Works
+      </a>
+      <span class="links">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="page">Blog</a>
+        <a class="btn-contact" href="mailto:simpleappworksltd@gmail.com">Contact us</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="blob" aria-hidden="true" style="left:50%;top:-260px;width:900px;height:620px;margin-left:-450px;background:#FDF7DD;border-radius:50%;"></div>
+    <div class="article-hero">
+      <p class="breadcrumb">
+        <a href="../index.html">Blog</a>
+        <svg class="sep" viewBox="0 0 24 24" fill="none" stroke="#8D90B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"></polyline></svg>
+        <a href="index.html">Thin Launcher</a>
+      </p>
+      <span class="category-pill cat-use">PRIVACY &amp; PERMISSIONS</span>
+      <h1>Launcher Permissions: What Thin Launcher Asks For, and What It Doesn't</h1>
+      <p class="lede">Your launcher opens every app you use, so it is fair to ask what it can see. Here is the full, plain list for Thin Launcher.</p>
+      <div class="byline">
+        <span class="byline-brand">
+          <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#2F3470"></rect><rect x="9" y="10" width="16" height="3.4" rx="1.7" fill="#FBEFC0"></rect><rect x="9" y="15.3" width="11" height="3.4" rx="1.7" fill="#F8D9D6"></rect><rect x="9" y="20.6" width="6" height="3.4" rx="1.7" fill="#CFE6F2"></rect></svg>Simple App Works</span>
+        <span>Published December 16, 2026</span>
+        <span>5 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container article-layout">
+    <article class="post">
+      <div class="answer-box">
+        <p><strong>Short answer:</strong> Thin Launcher shows no permission pop-ups. It never asks for your location, contacts, camera, microphone, phone, messages, files or notifications, and it does not use accessibility, usage access or notification access. It only uses a few install-time permissions that Android grants automatically: seeing which apps are installed (so it can show them), internet and network state (for ads in the free version and Google Play purchases), the advertising ID (added by Google's ad SDK), Google Play billing, vibration for tap feedback, and keeping the device awake briefly (also from the ad SDK).</p>
+      </div>
+      <h2 id="short-version">The short version</h2>
+      <p>A launcher is the first thing you see every time you unlock your phone. That makes it one of the most trusted apps you install. Some launchers ask for a long list of access to power weather, gestures, badges or feeds. Thin Launcher is built to do one job, a calm home screen with a few chosen apps and fast search, so it needs very little.</p>
+      <h2 id="why-permissions-matter">Why launcher permissions matter</h2>
+      <p>Android splits permissions into two kinds. <strong>Install-time permissions</strong>, such as internet access or vibration, are low risk and are granted when you install the app. <strong>Runtime permissions</strong>, such as location, contacts, camera or microphone, can reach personal data, so Android shows a pop-up and you choose whether to allow them.</p>
+      <p>There is also a third group of powerful special access that you switch on in Settings: accessibility services, usage access, notification access and drawing over other apps. Some launchers use these for good reasons, for example accessibility for gestures like double-tap to lock, usage access for screen time stats, or notification access for unread badges. Each one is a feature, but each one is also more access to your phone. The fewer of these a launcher needs, the less you have to trust it with.</p>
+      <h2 id="what-thin-launcher-uses">Every permission Thin Launcher uses</h2>
+      <p>This list comes from the app's own build files and the libraries it includes. None of these shows a pop-up.</p>
+      <ul>
+        <li><strong>See installed apps</strong> (<code>QUERY_ALL_PACKAGES</code>). A launcher has to know which apps are on your phone to show and open them. Thin Launcher reads each app's name and package so you can pick your Focus Apps and search for the rest. The list stays on your phone.</li>
+        <li><strong>Internet and network state</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>). Used to load the small ads in the free version and to talk to Google Play for purchases. Thin Launcher has no server of its own and no account to sign in to.</li>
+        <li><strong>Advertising ID</strong> (<code>AD_ID</code>). Google's ad SDK declares this automatically. You can reset or delete your advertising ID at any time in your phone's settings.</li>
+        <li><strong>Google Play billing</strong> (<code>BILLING</code>). Lets you make the optional one-time purchases to remove ads or unlock Pro.</li>
+        <li><strong>Vibration</strong> (<code>VIBRATE</code>). A light tap of feedback when you open or long-press an app.</li>
+        <li><strong>Keep the device awake</strong> (<code>WAKE_LOCK</code>). Declared by the ad library so ads can load properly. It does not keep your screen on.</li>
+      </ul>
+      <p>Google's ad library can also add a small number of its own ad-related, install-time permissions. None of them gives access to your location, contacts, files, camera or microphone.</p>
+      <h2 id="what-it-never-asks-for">What Thin Launcher never asks for</h2>
+      <ul>
+        <li>Location (GPS or network location)</li>
+        <li>Contacts, call logs, phone or SMS</li>
+        <li>Camera or microphone</li>
+        <li>Photos, media or file storage</li>
+        <li>Calendar</li>
+        <li>Notifications or notification access</li>
+        <li>Accessibility service or usage access</li>
+        <li>Drawing over other apps</li>
+      </ul>
+      <p>In fact, Android's build tools add storage and draw-over-apps permissions to many apps by default. Thin Launcher's build removes them on purpose, because nothing in the app uses them.</p>
+      <h2 id="ads-and-data-safety">Ads, the advertising ID and the data safety label</h2>
+      <p>We want to be clear about ads. The free version of Thin Launcher shows a small ad in Settings and in Search, served by Google AdMob. Google's documentation says its ad SDK collects your device's IP address, which may be used to estimate your general location, interactions with ads, and the advertising ID, for advertising, analytics and fraud prevention. That is why the Data safety section on Google Play mentions location and app activity, even though Thin Launcher itself has no location permission.</p>
+      <p>If you are in the EEA or the UK, Thin Launcher shows Google's consent form before ads are requested, so you can choose how your data is used. If you would rather have no ads at all, a one-time purchase removes them, and Pro removes them too while raising your home screen limit from 7 to 11 apps. You can read the full <a href="https://simpleappworks.github.io/PrivacyPolicy/ThinLauncher/">Thin Launcher privacy policy</a>.</p>
+      <h2 id="how-to-check">How to check any launcher's permissions</h2>
+      <ol>
+        <li><strong>Before you install:</strong> open the app on Google Play and read the Data safety section, then tap About this app and scroll to App permissions.</li>
+        <li><strong>After you install:</strong> open Settings, then Apps, choose the launcher and tap Permissions to see what it can access.</li>
+        <li><strong>Check special access:</strong> in Settings, search for Special app access, then look at Accessibility, Usage access, Notification access and Display over other apps.</li>
+        <li><strong>Ask why:</strong> each permission should match a feature you actually want. If it does not, try a simpler launcher.</li>
+      </ol>
+      <p>Want to compare options? Read our guides to the <a href="best-minimalist-launchers-android-2026.html">best minimalist launchers for Android</a> and <a href="reduce-screen-time-android.html">how to reduce screen time on Android</a>.</p>
+      <h2 id="try-thin-launcher">Try Thin Launcher</h2>
+      <p>Thin Launcher is free on Google Play. Pick your Focus Apps, choose a theme, and search for everything else. <a href="https://play.google.com/store/apps/details?id=com.vathirajan.thinlauncher">Get Thin Launcher on Google Play</a>.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Does Thin Launcher ask for any permissions?</h3>
+      <p>No permission pop-ups. Thin Launcher never asks you to allow location, contacts, camera, microphone, phone, SMS, files or notifications. It only uses a few install-time permissions that Android grants without a prompt, such as seeing your installed apps, internet access for ads and purchases, and vibration.</p>
+      <h3>Why does a launcher need to see my installed apps?</h3>
+      <p>A launcher's job is to show and open your apps, so it has to know which apps are installed. Thin Launcher reads the app names on your phone to build your home screen and search, and does not send that list anywhere.</p>
+      <h3>Why does the Play Store data safety section mention location?</h3>
+      <p>Thin Launcher has no location permission. The free version shows ads through Google's ad SDK, and Google says that SDK collects your device's IP address, which may be used to estimate your general location, along with ad interactions and the advertising ID. Removing ads stops ads from showing.</p>
+      <h3>How do I check a launcher's permissions?</h3>
+      <p>On your phone, open Settings, then Apps, choose the launcher and tap Permissions. On Google Play, open the app's page and read About this app and the Data safety section before you install.</p>
+      <div class="cta">
+        <div class="blob" aria-hidden="true" style="right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;"></div>
+        <h3>A calmer home screen that asks for very little</h3>
+        <p>Free to start, one-time purchase to remove ads or unlock Pro.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.vathirajan.thinlauncher" rel="noopener" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5 L19.5 12 L5 20.5 Z" fill="#2F3470"></path></svg>Get Thin Launcher on Google Play</a>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <nav class="toc" aria-label="On this page">
+        <span class="toc-label">ON THIS PAGE</span>
+        <div class="toc-links">
+          <a href="#short-version">The short version</a>
+          <a href="#why-permissions-matter">Why launcher permissions matter</a>
+          <a href="#what-thin-launcher-uses">Every permission Thin Launcher uses</a>
+          <a href="#what-it-never-asks-for">What Thin Launcher never asks for</a>
+          <a href="#ads-and-data-safety">Ads, the advertising ID and the data safety label</a>
+          <a href="#how-to-check">How to check any launcher's permissions</a>
+          <a href="#faq">Frequently asked questions</a>
+        </div>
+      </nav>
+      <div class="try-card">
+        <span class="try-title">Try a calmer home screen</span>
+        <p>Thin Launcher keeps only the apps you choose in view.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.vathirajan.thinlauncher">Get it on Google Play</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="keep-reading">
+    <div class="container">
+      <h2>Keep reading</h2>
+      <div class="keep-reading-grid">
+        <a class="keep-card lift" href="dumbphone-launcher-android.html"><span class="kicker">USE CASES</span><span class="title">Dumbphone Launcher for Android</span></a>
+        <a class="keep-card lift" href="olauncher-alternative.html"><span class="kicker">COMPARISONS</span><span class="title">Olauncher Alternative: Olauncher vs Thin Launcher</span></a>
+        <a class="keep-card all-articles lift" href="index.html">
+          <span class="title">All Thin Launcher articles</span>
+          <span class="arrow-link">Browse the blog <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#2F3470" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="../../index.html">
+        <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#2F3470"></rect><rect x="9" y="10" width="16" height="3.4" rx="1.7" fill="#FBEFC0"></rect><rect x="9" y="15.3" width="11" height="3.4" rx="1.7" fill="#F8D9D6"></rect><rect x="9" y="20.6" width="6" height="3.4" rx="1.7" fill="#CFE6F2"></rect></svg>
+        Simple App Works
+      </a>
+      <a href="mailto:simpleappworksltd@gmail.com">simpleappworksltd@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
